@@ -21,5 +21,12 @@ fn main() {
     // 03: isolated replay
     let r3 = identity_tenant::bind_tenant("t_01", "t_01", true, false, false);
     assert(r3.ok && r3.isolated);
+    // diagnostic coverage
+    assert(identity_tenant::tenant_diagnostic(0) == "ok");
+    assert(identity_tenant::tenant_diagnostic(1) == "invalid_tenant_identifier");
+    assert(identity_tenant::tenant_diagnostic(2) == "tenant_suspended");
+    assert(identity_tenant::tenant_diagnostic(3) == "cross_tenant_access_denied");
+    assert(identity_tenant::tenant_diagnostic(99) == "unknown_tenant_error");
+    assert(identity_tenant::tenant_diagnostic(-1) == "unknown_tenant_error");
     print("E2E OK");
 }
