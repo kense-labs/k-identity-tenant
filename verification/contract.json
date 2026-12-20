@@ -1,0 +1,8 @@
+{
+  "scope": "多租户上下文绑定与跨租户隔离：校验租户标识规范、停用拦截及跨租户访问阻断（支持只读系统审计豁免）。",
+  "domain": "同/跨租户访问、非法租户 ID、停用租户与系统只读审计标志组合。",
+  "mutant": [
+    "actor_tenant != target_tenant && !audit_bypass",
+    "actor_tenant == target_tenant && !audit_bypass"
+  ]
+}
