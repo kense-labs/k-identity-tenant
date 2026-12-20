@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_tenant_core;
 import std;
 
 fn valid_tenant_id(t: const u8[:]) -> bool {

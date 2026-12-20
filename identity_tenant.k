@@ -1,6 +1,6 @@
 namespace identity_tenant;
 import std;
-import .internal.core;
+import .internal.identity_tenant_core;
 
 struct TenantContext {
     ok:         bool = false,
@@ -24,7 +24,7 @@ fn bind_tenant(
     is_sys_auditor: bool,
     write_op:       bool,
 ) -> TenantContext {
-    if !core::valid_tenant_id(actor_tenant) || !core::valid_tenant_id(target_tenant) {
+    if !identity_tenant_core::valid_tenant_id(actor_tenant) || !identity_tenant_core::valid_tenant_id(target_tenant) {
         return TenantContext { ok: false, rc: 1, isolated: true, audit_mode: false };
     }
     if !target_active {
