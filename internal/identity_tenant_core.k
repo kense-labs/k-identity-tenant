@@ -1,7 +1,7 @@
 namespace identity_tenant_core;
 import std;
 
-fn valid_tenant_id(t: const u8[:]) -> bool {
+inline fn valid_tenant_id(t: const u8[:]) -> bool {
     if t.len < 2 || t.len > 32 { return false; }
     for i in t.len {
         let c = t[i];

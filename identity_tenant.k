@@ -9,7 +9,7 @@ struct TenantContext {
     audit_mode: bool = false,
 }
 
-fn tenant_diagnostic(rc: i64) -> const u8[:] {
+inline fn tenant_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_tenant_identifier"; }
     if rc == 2 { return "tenant_suspended"; }
@@ -17,7 +17,7 @@ fn tenant_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_tenant_error";
 }
 
-fn bind_tenant(
+inline fn bind_tenant(
     actor_tenant:   const u8[:],
     target_tenant:  const u8[:],
     target_active:  bool,
